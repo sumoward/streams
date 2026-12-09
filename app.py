@@ -2,6 +2,7 @@ import json
 import logging
 import os
 from pathlib import Path
+import re
 
 from markdown_it import MarkdownIt
 
@@ -9,6 +10,7 @@ from markdown_it import MarkdownIt
 STATIC = Path(__file__).resolve().parent / "static"
 DEFAULT_DATA = "/home/ubuntu/streams-data/streams.json"
 MARKDOWN = MarkdownIt("commonmark", {"html": False}).disable("image")
+HTML_COMMENT = re.compile(r"<!--.*?-->", re.DOTALL)
 ASSETS = {
     "/": ("index.html", "text/html; charset=utf-8"),
     "/styles.css": ("styles.css", "text/css; charset=utf-8"),
@@ -31,7 +33,8 @@ def snapshot():
     for ticket in data["tickets"]:
         if not isinstance(ticket, dict):
             raise ValueError("Expected a ticket object")
-        ticket["note_html"] = MARKDOWN.render(ticket.get("note") or "")
+        note = HTML_COMMENT.sub("", ticket.get("note") or "")
+        ticket["note_html"] = MARKDOWN.render(note)
     return data
 
 

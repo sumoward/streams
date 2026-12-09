@@ -56,6 +56,14 @@ class StreamsAppTest(unittest.TestCase):
         self.assertNotIn("<script>", note)
         self.assertNotIn('href="javascript:', note)
 
+    def test_notes_strip_html_comments_before_rendering_markdown(self):
+        self.path.write_text(json.dumps({"tickets": [
+            {"key": "EX-1", "note": "<!-- devin-status -->\n**Latest<!-- hidden\nmetadata --> update**"},
+            {"key": "EX-2", "note": "<!-- devin-status -->"},
+        ]}), encoding="utf-8")
+        notes = [ticket["note_html"] for ticket in json.loads(self.request("/api/streams")[2])["tickets"]]
+        self.assertEqual(notes, ["<p><strong>Latest update</strong></p>\n", ""])
+
     def test_dashboard_and_manifest_icons_are_served(self):
         status, _, page = self.request("/")
         self.assertEqual(status, "200 OK")

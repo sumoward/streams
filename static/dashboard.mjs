@@ -93,7 +93,7 @@ function row(ticket) {
     cell("Updated", time), cell("Pull requests", ...(pullRequests.length ? pullRequests : [element("span", "metadata", "—")])));
   item.append(grid);
 
-  if (ticket.note) {
+  if (ticket.note_html) {
     const note = element("div", "note");
     note.id = `note-${ticket.key}`;
     note.hidden = !expanded.has(ticket.key);
