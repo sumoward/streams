@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#FCFCFC">
+  <title>Streams · Work overview</title>
+  <link rel="icon" href="/icon.png" type="image/png">
+  <link rel="manifest" href="/manifest.webmanifest" crossorigin="use-credentials">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/dashboard.mjs"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <span class="brand"><img src="/icon.png" alt="" width="28" height="28"> Streams</span>
+      <a id="board" hidden>Open tasks board <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main class="shell">
+    <header class="intro">
+      <div>
+        <p class="eyebrow">DEVIN WORKBENCH</p>
+        <h1>All work streams</h1>
+        <p class="subtitle">Tickets, Devin sessions, and pull requests across your tasks board.</p>
+      </div>
+      <div class="refresh">
+        <p id="refreshed">Last refreshed: —</p>
+        <button type="button" id="refresh">Refresh</button>
+      </div>
+    </header>
+    <div id="error" class="message error" role="status" hidden></div>
+    <section class="summary" id="summary" aria-label="Board summary"></section>
+    <section class="workspace" aria-labelledby="workspace-title">
+      <div class="workspace-header">
+        <div class="workspace-title">
+          <h2 id="workspace-title">Work streams</h2>
+          <p id="result-count" role="status"></p>
+        </div>
+        <label class="search">
+          <span class="sr-only">Search streams</span>
+          <input id="search" type="search" placeholder="Search streams…">
+        </label>
+      </div>
+      <div class="filters">
+        <div class="filter-line" role="group" aria-label="Filter by folder">
+          <span class="filter-label" aria-hidden="true">Folder</span>
+          <div class="chips" id="folders"></div>
+        </div>
+        <div class="filter-line" role="group" aria-label="Filter by state">
+          <span class="filter-label" aria-hidden="true">State</span>
+          <div class="chips" id="states"></div>
+        </div>
+      </div>
+      <div class="columns" aria-hidden="true">
+        <span>Stream / folder</span><span>Ticket</span><span>Session</span>
+        <span>Updated</span><span>Pull requests</span><span></span>
+      </div>
+      <ul id="streams" class="streams" aria-label="Work streams"></ul>
+      <p class="message empty" id="empty" role="status">Loading streams…</p>
+    </section>
+  </main>
+  <footer class="shell footer">
+    <span>Streams · Devin work overview</span>
+    <a href="https://app.devin.ai/sessions/dcc959023c384589b83a9a61279474d6">Request changes <span aria-hidden="true">↗</span></a>
+  </footer>
+</body>
+</html>
