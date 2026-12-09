@@ -14,18 +14,18 @@ const tickets = [
 
 test("summary counts ticket statuses, both waiting details, and unique open PRs", () => {
   assert.deepEqual(Object.fromEntries(summarize(tickets)), {
-    "Total streams": 4, Working: 1, "Waiting for Brian": 2, "In review": 1, Done: 1, "Open PRs": 1,
+    "Total streams": 4, Working: 1, "Waiting for input": 2, "In review": 1, Done: 1, "Open PRs": 1,
   });
 });
 
 test("folder, state, and case-insensitive search combine", () => {
-  assert.deepEqual(select(tickets, { folder: "Cloud Space", state: "Waiting for Brian", search: " PHOTO " }), [tickets[0]]);
+  assert.deepEqual(select(tickets, { folder: "Cloud Space", state: "Waiting for input", search: " PHOTO " }), [tickets[0]]);
   assert.deepEqual(select(tickets, { folder: "", state: "Up next", search: "st-4" }), [tickets[3]]);
   assert.deepEqual(select(tickets, { folder: "Setup", state: "Working", search: "" }), []);
 });
 
 test("blocked sessions take priority over raw session status, and absent sessions are labeled", () => {
-  assert.deepEqual(sessionState(tickets[1]), ["Waiting for Brian", "waiting"]);
+  assert.deepEqual(sessionState(tickets[1]), ["Waiting for input", "waiting"]);
   assert.deepEqual(sessionState(tickets[2]), ["No session", "neutral"]);
 });
 

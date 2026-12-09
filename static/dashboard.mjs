@@ -1,4 +1,4 @@
-import { prs, select, sessionState, states, summarize, updatedAt, waiting } from "./model.mjs";
+import { prs, select, sessionState, states, summarize, updatedAt, waiting, waitingLabel } from "./model.mjs";
 
 const el = (id) => document.getElementById(id);
 const expanded = new Set();
@@ -133,7 +133,7 @@ function renderBoard() {
   el("board").hidden = !boardURL;
   if (boardURL) el("board").href = boardURL.href;
   const cards = summarize(tickets).map(([label, count]) => {
-    const card = element("div", `stat${label === "Waiting for Brian" && count ? " stat-waiting" : ""}`);
+    const card = element("div", `stat${label === waitingLabel && count ? " stat-waiting" : ""}`);
     card.append(element("span", "stat-label", label), element("strong", "stat-number", count));
     return card;
   });

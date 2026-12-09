@@ -1,3 +1,5 @@
+export const waitingLabel = "Waiting for input";
+
 export const waiting = (ticket) =>
   ["waiting_for_user", "blocked"].includes(ticket.session?.status_detail);
 
@@ -7,7 +9,7 @@ const openPR = (pr) => pr.state?.toLowerCase() === "open";
 
 export const states = [
   ["Working", (ticket) => ticket.status === "Working"],
-  ["Waiting for Brian", waiting],
+  [waitingLabel, waiting],
   ["In review", (ticket) => ticket.status === "In review"],
   ["Up next", (ticket) => ticket.status === "Up next"],
   ["Done", (ticket) => ticket.status === "Complete"],
@@ -38,7 +40,7 @@ export function select(tickets, { folder, state, search }) {
 }
 
 export function sessionState(ticket) {
-  if (waiting(ticket)) return ["Waiting for Brian", "waiting"];
+  if (waiting(ticket)) return [waitingLabel, "waiting"];
   if (!ticket.session) return ["No session", "neutral"];
   const { status, status_detail: detail } = ticket.session;
   if (detail === "finished" || status === "finished") return ["Finished", "done"];
