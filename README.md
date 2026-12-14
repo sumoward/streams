@@ -54,3 +54,14 @@ Minimal example:
 .venv/bin/python -m unittest discover -s tests
 node --test tests/model.test.mjs
 ```
+
+## Documentation
+
+- [Wiki seed pages](wiki/Home.md) in this repository (to be published to the GitHub wiki)
+- [Contributing](CONTRIBUTING.md)
+- [Security policy](SECURITY.md)
+- [Code of conduct](CODE_OF_CONDUCT.md)
+
+## Licence
+
+MIT — see [LICENSE](LICENSE).
